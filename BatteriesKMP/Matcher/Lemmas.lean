@@ -6,7 +6,7 @@ Authors: François G. Dorais
 module
 
 public import BatteriesKMP.Matcher
-public import BatteriesFiniteStreams.Reads
+public import BatteriesFiniteStreams.Yields
 
 public section
 
@@ -369,7 +369,7 @@ termination_by Finite.wrap s
 
 theorem next?_eq_some [BEq α] [HasNextRelation σ α] {m : Matcher α} {s : σ} [Std.Stream.Finite s]
     (h : m.next? s = some (t, m')) :
-    ∃ xs, xs ≠ [] ∧ Reads s xs t ∧ m' = { m with state := m.run m.state xs } ∧
+    ∃ xs, xs ≠ [] ∧ Yields s xs t ∧ m' = { m with state := m.run m.state xs } ∧
       (m.run m.state xs).val = m.table.size ∧
       ∀ i, 0 < i → i < xs.length → (m.run m.state (xs.take i)).val ≠ m.table.size := by
   rw [Matcher.next?.eq_def] at h

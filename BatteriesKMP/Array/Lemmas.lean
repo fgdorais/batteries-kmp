@@ -12,7 +12,7 @@ public section
 
 open Std.Stream
 
-theorem Std.Stream.Reads.subarray_stop {s t : Subarray α} (h : Reads s xs t) : t.stop = s.stop := by
+theorem Std.Stream.Yields.subarray_stop {s t : Subarray α} (h : Yields s xs t) : t.stop = s.stop := by
   induction h with
   | nil => rfl
   | @cons s x s' xs t h _ ih =>

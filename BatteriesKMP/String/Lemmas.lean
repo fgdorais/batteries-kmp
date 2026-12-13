@@ -41,14 +41,14 @@ theorem table_ofString (p : Slice) :
 theorem isValid_table_ofString (p : Slice) : (ofString p).table.IsValid := by
   rw [table_ofString]; exact PrefixTable.isValid_mkPrefixTable _
 
-theorem sliceEndingAt?_eq (m : Matcher) {s : Slice} {q t : s.Pos} (hr : Reads q P t)
+theorem sliceEndingAt?_eq (m : Matcher) {s : Slice} {q t : s.Pos} (hr : Yields q P t)
     (hP : m.patternSize = (P.map Char.utf8Size).sum) :
-    m.sliceEndingAt? s t = some (s.slice q t (Slice.Pos.le_of_reads hr)) := by
-  have ho := Slice.Pos.reads_offset hr
+    m.sliceEndingAt? s t = some (s.slice q t (Slice.Pos.le_of_yields hr)) := by
+  have ho := Slice.Pos.yields_offset hr
   have hq : (⟨t.offset.byteIdx - m.patternSize⟩ : Pos.Raw) = q.offset := by
     ext; simp only; lia
   rw [sliceEndingAt?, hq, pos?_offset, Option.bind_some]
-  simp [Slice.Pos.le_of_reads hr]
+  simp [Slice.Pos.le_of_yields hr]
 
 /-- The occurrence of a pattern of `n` characters ending after the first `j` characters of `s`. -/
 @[expose] def _root_.String.Slice.occurrence (s : Slice) (n j : Nat) : Slice :=
@@ -58,7 +58,7 @@ theorem sliceEndingAt?_eq (m : Matcher) {s : Slice} {q t : s.Pos} (hr : Reads q 
 theorem findAll_loop_toList (m : Matcher) (s : Slice) (am : KMP.Matcher Char)
     (ht : am.table.IsValid)
     (hsz : m.patternSize = (am.table.pattern.map Char.utf8Size).sum)
-    (pre : List Char) (t : s.Pos) (hr₀ : Reads s.startPos pre t)
+    (pre : List Char) (t : s.Pos) (hr₀ : Yields s.startPos pre t)
     (hk : IsLongestPrefixSuffix am.table.pattern pre am.table.size am.state)
     (occs : Array Slice) :
     (findAll.loop m s t am occs).toList = occs.toList ++
@@ -91,7 +91,7 @@ theorem findAll_loop_toList (m : Matcher) (s : Slice) (am : KMP.Matcher Char)
     obtain ⟨xs, hne, hr, rfl, hacc, hmin⟩ := KMP.Matcher.next?_eq_some h
     have hrest := hr.toList (s := t) (t := t')
     have hk' := PrefixTable.foldl_step_isLongestPrefixSuffix ht hk xs
-    have hr₁ : Reads s.startPos (pre ++ xs) t' := hr₀.append hr
+    have hr₁ : Yields s.startPos (pre ++ xs) t' := hr₀.append hr
     have ih := findAll_loop_toList m s { am with state := am.run am.state xs } ht hsz
       (pre ++ xs) t' hr₁ hk'
     -- the occurrence found at this step
@@ -136,7 +136,7 @@ termination_by s.utf8ByteSize - t.offset.byteIdx
 decreasing_by exact Slice.next?_measure_lt h
 
 theorem findAll_boundaries_toList (s : Slice) (pre : List Char) (t : s.Pos)
-    (hr₀ : Reads s.startPos pre t) (occs : Array Slice) :
+    (hr₀ : Yields s.startPos pre t) (occs : Array Slice) :
     (findAll.boundaries s t occs).toList = occs.toList ++
       (List.range' pre.length ((Finite.toList t).length + 1)).map (occurrence s 0) := by
   have hocc : s.slice t t (Slice.Pos.le_refl t) = occurrence s 0 pre.length :=
