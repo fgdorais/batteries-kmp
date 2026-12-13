@@ -7,21 +7,11 @@ module
 
 public import BatteriesKMP.Matcher.Lemmas
 public import BatteriesKMP.List
+public import Batteries.Data.List.Lemmas
 
 public section
 
 namespace List
-
-theorem infix_iff_exists_suffix_take {p l : List α} :
-    p <:+: l ↔ ∃ j ≤ l.length, p <:+ l.take j := by
-  constructor
-  · rintro ⟨s, t, rfl⟩
-    refine ⟨(s ++ p).length, by simp, ?_⟩
-    rw [List.take_left]
-    exact suffix_append _ _
-  · rintro ⟨j, -, s, hs⟩
-    refine ⟨s, l.drop j, ?_⟩
-    rw [hs, List.take_append_drop]
 
 namespace Matcher
 open KMP Std.Stream

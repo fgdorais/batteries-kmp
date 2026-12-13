@@ -13,26 +13,6 @@ namespace String
 
 namespace Slice
 
-/-- Stream of the characters of a slice `s`, starting from a position in `s`. -/
-instance (s : Slice) : Std.Stream s.Pos Char where
-  next? p := if h : p = s.endPos then none else some (p.get h, p.next h)
-
-theorem Pos.byteIdx_offset_le {s : Slice} (p : s.Pos) : p.offset.byteIdx ≤ s.utf8ByteSize :=
-  p.isValidForSlice.le_utf8ByteSize
-
-instance (s : Slice) : Std.Stream.WellFounded s.Pos Char :=
-  .ofMeasure (fun p => s.utf8ByteSize - p.offset.byteIdx) <| by
-    intro p q _ h
-    simp only [Std.Stream.next?] at h
-    split at h
-    · contradiction
-    · next hp =>
-      cases h
-      have := Pos.byteIdx_offset_le (p.next hp)
-      rw [Pos.byteIdx_offset_next] at this ⊢
-      have := Char.utf8Size_pos (p.get hp)
-      lia
-
 theorem next?_measure_lt {s : Slice} {m : KMP.Matcher Char} {p q : s.Pos}
     (h : m.next? p = some (q, m')) :
     s.utf8ByteSize - q.offset.byteIdx < s.utf8ByteSize - p.offset.byteIdx := by
