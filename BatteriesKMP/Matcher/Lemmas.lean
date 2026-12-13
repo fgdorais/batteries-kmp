@@ -6,67 +6,11 @@ Authors: François G. Dorais
 module
 
 public import BatteriesKMP.Matcher
-public import Batteries.Data.Stream
+public import BatteriesFiniteStreams.Reads
 
 public section
 
-namespace Std.Stream
-
-/-- `Reads s xs t` holds when reading the values `xs` from the stream `s` leaves the stream `t`. -/
-inductive Reads [Stream σ α] : σ → List α → σ → Prop
-  /-- Reading nothing leaves the stream unchanged. -/
-  | nil (s : σ) : Reads s [] s
-  /-- Read one value, then the rest. -/
-  | cons : next? s = some (x, s') → Reads s' xs t → Reads s (x :: xs) t
-
-theorem Reads.append [Stream σ α] {s t u : σ} (h₁ : Reads s xs t) (h₂ : Reads t ys u) :
-    Reads s (xs ++ ys) u := by
-  induction h₁ with
-  | nil => exact h₂
-  | cons h _ ih => exact .cons h (ih h₂)
-
-theorem Reads.toList [HasNextRelation σ α] {s t : σ} (h : Reads s xs t) :
-    ∀ [Stream.Finite s] [Stream.Finite t], Finite.toList s = xs ++ Finite.toList t := by
-  induction h with
-  | nil => intros; rfl
-  | @cons s x s' xs t h₁ _ ih =>
-    intros
-    have : Stream.Finite s' := .ofSome h₁
-    rw [Finite.toList_some h₁, ih, List.cons_append]
-
-theorem Reads.list {l t : List α} (h : Reads l xs t) : l = xs ++ t := by
-  induction h with
-  | nil => rfl
-  | @cons l x l' xs t h₁ _ ih =>
-    match l, h₁ with
-    | _ :: _, h₁ =>
-      simp only [Stream.next?, Option.some.injEq, Prod.mk.injEq] at h₁
-      obtain ⟨rfl, rfl⟩ := h₁
-      rw [ih, List.cons_append]
-
-theorem Reads.drop [Stream σ α] {s t : σ} (h : Reads s xs t) (n : Nat) :
-    Stream.drop s (xs.length + n) = Stream.drop t n := by
-  induction h with
-  | nil => simp
-  | @cons s x s' xs t h₁ _ ih =>
-    rw [List.length_cons, Nat.add_right_comm, Stream.drop, h₁]
-    exact ih
-
-theorem Finite.foldl_eq_foldl_toList [HasNextRelation σ α] (s : σ) [Stream.Finite s]
-    (f : β → α → β) (init : β) : Finite.foldl s f init = (Finite.toList s).foldl f init := by
-  match h : next? s with
-  | none => rw [Finite.foldl_none h, Finite.toList_none h]; rfl
-  | some (x, t) =>
-    have : Stream.Finite t := .ofSome h
-    rw [Finite.foldl_some h, Finite.toList_some h, List.foldl_cons,
-      foldl_eq_foldl_toList t]
-termination_by Finite.wrap s
-
-end Std.Stream
-
 namespace List
-
-variable {p s s' : List α}
 
 /--
 `IsLongestPrefixSuffix p s bound n` holds when `n` is the largest `j ≤ bound` such that
@@ -84,7 +28,7 @@ theorem IsLongestPrefixSuffix.unique (h₁ : IsLongestPrefixSuffix p s b n₁)
     (h₂ : IsLongestPrefixSuffix p s b n₂) : n₁ = n₂ :=
   Nat.le_antisymm (h₂.max _ h₁.le h₁.suffix) (h₁.max _ h₂.le h₂.suffix)
 
-theorem IsLongestPrefixSuffix.congr (h : ∀ j ≤ b, p.take j <:+ s ↔ p.take j <:+ s')
+theorem IsLongestPrefixSuffix.congr {p s s' : List α} (h : ∀ j ≤ b, p.take j <:+ s ↔ p.take j <:+ s')
     (hs : IsLongestPrefixSuffix p s b n) : IsLongestPrefixSuffix p s' b n where
   le := hs.le
   suffix := (h _ hs.le).1 hs.suffix
@@ -125,7 +69,7 @@ theorem take_suffix_take_concat_iff_of_border {p : List α} (hk : k ≤ p.length
     rw [suffix_append_self_iff]
     exact hr.suffix
 
-theorem length_le_of_take_suffix (hj : j ≤ p.length) (h : p.take j <:+ s) : j ≤ s.length := by
+theorem length_le_of_take_suffix {p s : List α} (hj : j ≤ p.length) (h : p.take j <:+ s) : j ≤ s.length := by
   have := h.length_le
   simp only [length_take] at this
   lia

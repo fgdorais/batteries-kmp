@@ -12,35 +12,11 @@ public section
 
 open Std.Stream
 
-theorem Subarray.next?_toList (s : Subarray α) :
-    Stream.next? s.toList = (Stream.next? s).map fun (x, t) => (x, t.toList) := by
-  have h1 := s.start_le_stop
-  have h2 := s.stop_le_array_size
-  show Stream.next? s.toList = (if h : s.start < s.stop then _ else none).map _
-  split
-  · next h =>
-    simp only [Option.map_some, Subarray.toList_eq_drop_take]
-    rw [List.drop_eq_getElem_cons (by simp; lia)]
-    simp only [List.getElem_take, Array.getElem_toList]
-    rfl
-  · next h =>
-    have : s.toList = [] := by rw [Subarray.toList_eq_drop_take]; simp; lia
-    rw [this]; rfl
-
-theorem Subarray.length_toList_eq (s : Subarray α) : s.toList.length = s.stop - s.start := by
-  have := s.stop_le_array_size
-  simp [Subarray.toList_eq_drop_take]; lia
-
 theorem Std.Stream.Reads.subarray_stop {s t : Subarray α} (h : Reads s xs t) : t.stop = s.stop := by
   induction h with
   | nil => rfl
   | @cons s x s' xs t h _ ih =>
-    rw [ih]
-    revert h
-    show (if h : s.start < s.stop then _ else none) = _ → _
-    split
-    · intro h; cases h; rfl
-    · intro h; cases h
+    rw [ih, Subarray.stop_of_next?_eq_some h]
 
 namespace Array
 
@@ -77,14 +53,11 @@ theorem findAll_loop_eq [BEq α] (m : Matcher α) (xs : Array α) (rest : Subarr
     have hs' : rest'.stop = xs.size := by rw [next?_stop h, hs]
     have := rest'.start_le_stop
     have hj : xs.toList.length - rest'.toList.length = rest'.start := by
-      rw [Subarray.length_toList_eq, Array.length_toList]; lia
+      simp only [Subarray.length_toList, Subarray.size_eq, Array.length_toList]; lia
     rw [findAll_loop_eq m xs rest' hs']
     simp only [hj]
 termination_by rest.stop - rest.start
 decreasing_by exact KMP.Matcher.next?_subarray_lt h
-
-theorem _root_.Array.toList_toSubarray_self (xs : Array α) : xs.toSubarray.toList = xs.toList := by
-  simp [Subarray.toList_eq_drop_take, List.take_of_length_le]
 
 theorem findAll_eq [BEq α] (m : Matcher α) (xs : Array α) :
     m.findAll xs = m.toListMatcher.findAll xs.toList := by
@@ -93,14 +66,14 @@ theorem findAll_eq [BEq α] (m : Matcher α) (xs : Array α) :
   simp only [findAll, List.Matcher.findAll, he, Array.length_toList]
   split
   · rfl
-  · rw [findAll_loop_eq m xs xs.toSubarray (by simp) m.toMatcher, Array.toList_toSubarray_self]
+  · rw [findAll_loop_eq m xs xs.toSubarray (by simp) m.toMatcher, (show xs.toSubarray.toList = xs.toList from Array.toList_mkSlice_rii)]
 
 theorem find?_eq [BEq α] (m : Matcher α) (xs : Array α) :
     m.find? xs = m.toListMatcher.find? xs.toList := by
   have he : m.pattern.toList.isEmpty = m.pattern.isEmpty := by
     cases m.pattern; simp
   have hn := next?_toList m.toMatcher xs.toSubarray
-  rw [Array.toList_toSubarray_self] at hn
+  rw [(show xs.toSubarray.toList = xs.toList from Array.toList_mkSlice_rii)] at hn
   simp only [find?, List.Matcher.find?, he, hn]
   split
   · rfl
@@ -111,7 +84,7 @@ theorem find?_eq [BEq α] (m : Matcher α) (xs : Array α) :
       have hs : rest.stop = xs.size := by rw [next?_stop h]; simp
       have := rest.start_le_stop
       have hj : xs.toList.length - rest.toList.length = rest.start := by
-        rw [Subarray.length_toList_eq, Array.length_toList]; lia
+        simp only [Subarray.length_toList, Subarray.size_eq, Array.length_toList]; lia
       simp only [Option.map_some, hj]
 
 theorem toListMatcher_ofArray [BEq α] (p : Array α) :
