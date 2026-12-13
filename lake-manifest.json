@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "7300507428d4ce940fae97b5e29a897809d9cfca",
+   "rev": "558f585c91e70d4dca49fde53119425acfaaa02d",
    "name": "«batteries-finite-streams»",
    "manifestFile": "lake-manifest.json",
    "inputRev": "nightly-testing",
