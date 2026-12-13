@@ -9,8 +9,8 @@ name = "BatteriesKMPTest"
 
 [[require]]
 name = "batteries"
-git = "https://github.com/fgdorais/batteries"
-rev = "claude/project-thread-kjs094"
+git = "https://github.com/leanprover-community/batteries"
+rev = "main"
 
 [[require]]
 name = "batteries-finite-streams"
