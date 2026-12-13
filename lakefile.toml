@@ -15,4 +15,4 @@ rev = "claude/project-thread-kjs094"
 [[require]]
 name = "batteries-finite-streams"
 git = "https://github.com/fgdorais/batteries-finite-streams"
-rev = "claude/project-thread-kjs094"
+rev = "main"
