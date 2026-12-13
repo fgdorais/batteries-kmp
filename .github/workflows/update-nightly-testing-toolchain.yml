@@ -24,13 +24,15 @@ jobs:
         run: |
           CURRENT_TOOLCHAIN=$(tr -d '\n' < lean-toolchain)
 
-          BATTERIES_REV=$(git ls-remote --exit-code \
-            https://github.com/leanprover-community/batteries.git \
-            refs/heads/nightly-testing | cut -f1)
+          # Batteries on Lean nightlies comes from the `green` branch of leanprover/downstream-lean4,
+          # the latest commit there on which Batteries and the other critical packages build.
+          GREEN_REV=$(git ls-remote --exit-code \
+            https://github.com/leanprover/downstream-lean4.git \
+            refs/heads/green | cut -f1)
           REQUESTED_TOOLCHAIN=$(curl --fail --silent --show-error --location \
-            "https://raw.githubusercontent.com/leanprover-community/batteries/${BATTERIES_REV}/lean-toolchain" | tr -d '\n')
+            "https://raw.githubusercontent.com/leanprover/downstream-lean4/${GREEN_REV}/lean-toolchain" | tr -d '\n')
           if [[ "$REQUESTED_TOOLCHAIN" != leanprover/lean4:* ]]; then
-            echo "::error::Unexpected Batteries toolchain: ${REQUESTED_TOOLCHAIN}"
+            echo "::error::Unexpected downstream-lean4 toolchain: ${REQUESTED_TOOLCHAIN}"
             exit 1
           fi
 
@@ -40,7 +42,6 @@ jobs:
           fi
 
           echo "$REQUESTED_TOOLCHAIN" > lean-toolchain
-          echo "toolchain_rev=${REQUESTED_TOOLCHAIN#leanprover/lean4:}" >> "$GITHUB_OUTPUT"
           echo "updated=true" >> "$GITHUB_OUTPUT"
 
       - name: Install Lean
@@ -51,13 +52,26 @@ jobs:
           use-github-cache: false
 
       - name: Update manifest
+        id: manifest
         if: steps.toolchain.outputs.updated == 'true'
-        run: lake update --keep-toolchain
+        run: |
+          lake update --keep-toolchain
+          # `green` may have moved on since the toolchain was read: take the toolchain of the
+          # revision that lake checked out.
+          BATTERIES_REV=$(jq -r '.packages[] | select(.name == "batteries") | .rev' lake-manifest.json)
+          TOOLCHAIN=$(curl --fail --silent --show-error --location \
+            "https://raw.githubusercontent.com/leanprover/downstream-lean4/${BATTERIES_REV}/lean-toolchain" | tr -d '\n')
+          if [[ "$TOOLCHAIN" != leanprover/lean4:* ]]; then
+            echo "::error::Unexpected downstream-lean4 toolchain: ${TOOLCHAIN}"
+            exit 1
+          fi
+          echo "$TOOLCHAIN" > lean-toolchain
+          echo "toolchain_rev=${TOOLCHAIN#leanprover/lean4:}" >> "$GITHUB_OUTPUT"
 
       - name: Commit update
         if: steps.toolchain.outputs.updated == 'true'
         env:
-          TOOLCHAIN_REV: ${{ steps.toolchain.outputs.toolchain_rev }}
+          TOOLCHAIN_REV: ${{ steps.manifest.outputs.toolchain_rev }}
         run: |
           git config user.name "${{ github.actor }}"
           git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
