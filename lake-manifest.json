@@ -15,7 +15,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "1cd13382154003f0722bdb64d4aed6b726651377",
+   "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
    "name": "batteries",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
