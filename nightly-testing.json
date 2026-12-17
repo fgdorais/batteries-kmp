@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-kmp",
  "branch": "nightly-testing",
- "sha": "95bcf5e560f4cedc851dd95f079b3b1aa07de6f1",
- "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/49948116708",
- "time": "2026-12-17T01:11:29+00:00",
+ "sha": "6b057fa4223271f5beb8dd5b01c50474cba98e85",
+ "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/49954290214",
+ "time": "2026-12-17T01:52:41+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-16",
  "packages": [
   {
@@ -39,8 +39,8 @@
   "BatteriesKMPTest.String"
  ],
  "declarations": {
-  "count": 201,
-  "sha256": "a5e88ebc3aef1230a7197426f7593481dcb877bf4a1f03c2fdc7228684afa73c",
+  "count": 347,
+  "sha256": "0c76dacc44c507c5b2bd4f4b3fb49ce172c6d738f15a97814d212b8f77856487",
   "file": "nightly-testing.decls.txt"
  }
 }
