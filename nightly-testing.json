@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "repo": "fgdorais/batteries-kmp",
+ "branch": "nightly-testing",
+ "sha": "95bcf5e560f4cedc851dd95f079b3b1aa07de6f1",
+ "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/49948116708",
+ "time": "2026-12-17T01:11:29+00:00",
+ "toolchain": "leanprover/lean4:nightly-2026-12-16",
+ "packages": [
+  {
+   "name": "\u00abbatteries-finite-streams\u00bb",
+   "url": "https://github.com/fgdorais/batteries-finite-streams",
+   "rev": "86d5e3f23bb5574c34c97f19176fc592d8c54332",
+   "inputRev": "nightly-testing",
+   "subDir": null
+  },
+  {
+   "name": "batteries",
+   "url": "https://github.com/leanprover/downstream-lean4",
+   "rev": "f18fac9572cb1b11ca733d307cfd1e4cbe18801f",
+   "inputRev": "green",
+   "subDir": "batteries"
+  }
+ ],
+ "modules": [
+  "BatteriesKMP",
+  "BatteriesKMP.Array",
+  "BatteriesKMP.Array.Lemmas",
+  "BatteriesKMP.List",
+  "BatteriesKMP.List.Lemmas",
+  "BatteriesKMP.Matcher",
+  "BatteriesKMP.Matcher.Lemmas",
+  "BatteriesKMP.String",
+  "BatteriesKMP.String.Lemmas",
+  "BatteriesKMPTest",
+  "BatteriesKMPTest.Array",
+  "BatteriesKMPTest.Iterator",
+  "BatteriesKMPTest.List",
+  "BatteriesKMPTest.String"
+ ],
+ "declarations": {
+  "count": 201,
+  "sha256": "a5e88ebc3aef1230a7197426f7593481dcb877bf4a1f03c2fdc7228684afa73c",
+  "file": "nightly-testing.decls.txt"
+ }
+}
