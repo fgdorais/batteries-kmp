@@ -1,32 +1,36 @@
 /-
 Print the public declarations of the given modules, one per line, sorted.
-Generated auxiliaries (recursors, `match_` and `proof_` helpers, equation
-lemmas) are left out: they clash only when the declarations they come from do.
+Each line is the declaration name; for a theorem it is followed by a tab and a
+hash of its statement (type and universe parameters).
+A theorem may be kept as an axiom in the public part of an `.olean`; it is
+hashed in the same way.
+
+Lean accepts the same theorem in two imported modules when both have the same
+statement (lemmas such as `congr_simp` or `eq_1` are generated on demand in
+whatever module first needs them), so the hash lets batteries-cell-monitor apply
+the same rule as Lean's import check instead of a list of known suffixes.
+
+Each module's `.olean` is read on its own, without importing it, so modules
+that are never meant to be imported together (such as tests) can't conflict.
 
 Run with `lake env lean --run .github/cell_info.lean <module>...`.
 -/
 import Lean
 open Lean
 
-/-- Whether `n` is a generated auxiliary of another declaration. -/
-def isAuxiliary (env : Environment) (n : Name) : Bool :=
-  isPrivateName n || isAuxRecursor env n || isNoConfusion env n ||
-    n.components.any (·.isInternalDetail) ||
-    match n with
-    | .str _ s => s == "ctorIdx" || s == "eq_def" ||
-        (s.startsWith "eq_" && (s.drop 3).all Char.isDigit)
-    | _ => false
-
 def main (args : List String) : IO UInt32 := do
-  let mods := args.toArray.map String.toName
   initSearchPath (← findSysroot)
-  let env ← importModules (mods.map ({ module := · })) {} (loadExts := false)
-  let mut names := #[]
-  for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless mods.contains mod do continue
-    for n in data.constNames do
-      unless isAuxiliary env n do
-        names := names.push n.toString
-  for n in names.qsort (· < ·) do
-    IO.println n
+  let mut lines := #[]
+  for mod in args do
+    let (data, _) ← readModuleData (← findOLean mod.toName)
+    for c in data.constants do
+      let n := c.name
+      if isPrivateName n || n.components.any (·.isInternalDetail) then continue
+      lines := lines.push <| match c with
+        -- the public part of an `.olean` may keep a theorem as an axiom
+        | .thmInfo _ | .axiomInfo { isUnsafe := false, .. } =>
+          s!"{n}\t{hash (c.type, c.levelParams)}"
+        | _ => n.toString
+  for l in lines.qsort (· < ·) do
+    IO.println l
   return 0
