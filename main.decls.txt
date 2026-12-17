@@ -58,7 +58,6 @@ KMP.Matcher.mk.noConfusion
 KMP.Matcher.mk.sizeOf_spec	15433460595344047444
 KMP.Matcher.modifyStep	10198979262909689551
 KMP.Matcher.next?
-KMP.Matcher.next?.congr_simp	17884684701396205389
 KMP.Matcher.next?.eq_def	15100290273461478501
 KMP.Matcher.next?_eq_none	17399804184177651658
 KMP.Matcher.next?_eq_some	14666308154967325957
@@ -88,7 +87,6 @@ KMP.PrefixTable.isValid_default	5659895243885746613
 KMP.PrefixTable.isValid_mkPrefixTable	9508436400493045292
 KMP.PrefixTable.length_pattern	7016527371906289480
 KMP.PrefixTable.mk
-KMP.PrefixTable.mk.congr_simp	11413196467746578884
 KMP.PrefixTable.mk.inj	2399709578732250761
 KMP.PrefixTable.mk.injEq	779405996951286181
 KMP.PrefixTable.mk.noConfusion
@@ -114,7 +112,6 @@ KMP.PrefixTable.valid	9357095847508213308
 KMP.instInhabitedPrefixTable
 KMP.mkPrefixTable
 KMP.mkPrefixTableOfStream
-KMP.mkPrefixTableOfStream.congr_simp	6883472449893815259
 KMP.mkPrefixTableOfStream_eq	13820105356856824937
 KMP.mkPrefixTable_eq_foldl	1346480985240256224
 List.IsLongestPrefixSuffix
@@ -223,6 +220,7 @@ String.Slice.findInfix?
 String.Slice.findInfix?_eq	5105131757710130030
 String.Slice.next?_measure_lt	10419282817351969521
 String.Slice.occurrence
+String.Slice.slice.congr_simp	15201781405195289640
 String.Slice.slice_congr	13320514663252857582
 String.findAllInfix
 String.findInfix?

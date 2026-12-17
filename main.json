@@ -2,22 +2,22 @@
  "schema": 1,
  "repo": "fgdorais/batteries-kmp",
  "branch": "main",
- "sha": "85755cf4eb4a8fb8916f2dec31ee149f475da9ab",
- "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/49954200366",
- "time": "2026-12-17T01:51:56+00:00",
- "toolchain": "leanprover/lean4:v4.37.0",
+ "sha": "f3805cff4f65a349fcb960526f20b4600bd444cf",
+ "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/50038891918",
+ "time": "2026-12-17T11:10:15+00:00",
+ "toolchain": "leanprover/lean4:v4.38.0-rc1",
  "packages": [
   {
    "name": "\u00abbatteries-finite-streams\u00bb",
    "url": "https://github.com/fgdorais/batteries-finite-streams",
-   "rev": "e511ffbed5da87a5751ebe15ee5227bb784df593",
+   "rev": "f9ac9d6e15b56851532f5ba894a43425dd032d1e",
    "inputRev": "main",
    "subDir": null
   },
   {
    "name": "batteries",
    "url": "https://github.com/leanprover-community/batteries",
-   "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+   "rev": "8002ef06ee5effdaac88429206cffe6a99bd5bfc",
    "inputRev": "main",
    "subDir": null
   }
@@ -39,8 +39,8 @@
   "BatteriesKMPTest.String"
  ],
  "declarations": {
-  "count": 351,
-  "sha256": "9322c4f0de2623088f6bd5bfe4642889412d60eff50eedae74dc141eb70379a4",
+  "count": 347,
+  "sha256": "0c76dacc44c507c5b2bd4f4b3fb49ce172c6d738f15a97814d212b8f77856487",
   "file": "main.decls.txt"
  }
 }
