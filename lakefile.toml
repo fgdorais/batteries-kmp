@@ -9,11 +9,10 @@ name = "BatteriesKMPTest"
 
 [[require]]
 name = "batteries"
-git = "https://github.com/leanprover/downstream-lean4"
-rev = "green"
-subDir = "batteries"
+git = "https://github.com/leanprover-community/batteries"
+rev = "main"
 
 [[require]]
 name = "batteries-finite-streams"
 git = "https://github.com/fgdorais/batteries-finite-streams"
-rev = "nightly-testing"
+rev = "main"
