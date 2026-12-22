@@ -2,15 +2,15 @@
  "schema": 1,
  "repo": "fgdorais/batteries-kmp",
  "branch": "nightly-testing",
- "sha": "953246f5cc58543d81281f9e68c3ae71c82bb584",
- "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/51051170528",
- "time": "2026-12-22T11:57:12+00:00",
+ "sha": "9237bbdcc51b871f3d8514ec79ba488bd8cdca6c",
+ "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/51125383113",
+ "time": "2026-12-22T17:39:55+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-17",
  "packages": [
   {
    "name": "\u00abbatteries-finite-streams\u00bb",
    "url": "https://github.com/fgdorais/batteries-finite-streams",
-   "rev": "18d09effe221f8c2c56d524e63ae5ddcb364cac3",
+   "rev": "4cebe7b1cee19d6ec32f0426c54d3b6b24e7c8b5",
    "inputRev": "nightly-testing",
    "subDir": null
   },
