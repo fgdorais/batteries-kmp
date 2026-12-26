@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-kmp",
  "branch": "nightly-testing",
- "sha": "b152ab5a0744f8bb654119e105145c61e0325471",
- "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/52003168551",
- "time": "2026-12-26T20:20:43+00:00",
+ "sha": "0aa4c45e72b549859831267e2ff27e0e83a79cb4",
+ "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/52007987371",
+ "time": "2026-12-26T21:02:22+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-25",
  "packages": [
   {
@@ -17,7 +17,7 @@
   {
    "name": "batteries",
    "url": "https://github.com/leanprover/downstream-lean4",
-   "rev": "cc8b8320f0fe27a266b926046a3085b25442d101",
+   "rev": "d8cc444d64ea5d2c5e705a14a245bac452ac4c50",
    "inputRev": "green",
    "subDir": "batteries"
   }
