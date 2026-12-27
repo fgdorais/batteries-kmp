@@ -2,22 +2,22 @@
  "schema": 1,
  "repo": "fgdorais/batteries-kmp",
  "branch": "nightly-testing",
- "sha": "eac840472ec1be7fae6a213736d9dab59d387fbb",
- "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/52118582607",
- "time": "2026-12-27T13:54:35+00:00",
- "toolchain": "leanprover/lean4:nightly-2026-12-25",
+ "sha": "39f2be0aa56def501d187a6482c9e1aceba2de31",
+ "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/52162973062",
+ "time": "2026-12-27T19:56:50+00:00",
+ "toolchain": "leanprover/lean4:nightly-2026-12-27",
  "packages": [
   {
    "name": "\u00abbatteries-finite-streams\u00bb",
    "url": "https://github.com/fgdorais/batteries-finite-streams",
-   "rev": "cb887e9c0c8fd2d75f025b25924128cef21b8c48",
+   "rev": "f28c44026dac595bad654b454f554b23cc7a9793",
    "inputRev": "nightly-testing",
    "subDir": null
   },
   {
    "name": "batteries",
    "url": "https://github.com/leanprover/downstream-lean4",
-   "rev": "685483c126fede74261bd5572a6ad40b046b0bde",
+   "rev": "ee539bdcd564e0b39d8ca50621de5dc46e36f9c5",
    "inputRev": "green",
    "subDir": "batteries"
   }
